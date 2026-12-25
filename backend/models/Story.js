@@ -9,6 +9,9 @@ const storySchema = new mongoose.Schema({
     background_color: { type: String  },
 }, {timestamps: true, minimize: false})
 
+// Compound index for stories feed sorted newest-first
+storySchema.index({ user: 1, createdAt: -1 });
+
 const Story = mongoose.model('Story', storySchema)
 
 export default Story;

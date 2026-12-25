@@ -8,6 +8,9 @@ const postSchema = new mongoose.Schema({
     likes_count: [{type: String, ref: 'User'}],
 }, {timestamps: true, minimize: false})
 
+// Compound index for feed/profile timelines sorted newest-first
+postSchema.index({ user: 1, createdAt: -1 });
+
 const Post = mongoose.model('Post', postSchema)
 
 export default Post;
